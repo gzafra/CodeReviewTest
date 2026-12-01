@@ -10,14 +10,19 @@
 		04630ED9B02B4C97C05F6FF5 /* AppDependencies.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A3663892DA5F1740232C675 /* AppDependencies.swift */; };
 		1C7C1879E7B4303C46BE5510 /* DefaultLocalPostDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0163F5C75DDECC03CF9E065E /* DefaultLocalPostDataSource.swift */; };
 		2A7CBE2CFE608C9EEA845398 /* PostDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFCFADB600C066548D676220 /* PostDetailViewModel.swift */; };
+		2AED168A821601E12EA1F26D /* SavedPostsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C2D1F34E56FECFE65F014C5 /* SavedPostsView.swift */; };
+		2B33D501B10630A4BA27DF68 /* PostDetailContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BAEAC986BFD758DC0282AE5 /* PostDetailContentView.swift */; };
 		2EE33C3C904BCB3C305C53A1 /* HTTPClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE1FE916B41A9BEF99DB12BA /* HTTPClientTests.swift */; };
 		2EF178D62459AE24B12BF514 /* DefaultGetPostsUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD19FDA38C9CD2901A8AA725 /* DefaultGetPostsUseCase.swift */; };
 		30677717C5C159473D84217D /* HTTPClientProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67D8E0D5FFF45FA1D1CAB5EC /* HTTPClientProtocol.swift */; };
+		33B8B99F738D611A495CFE19 /* DefaultSavedPostsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF8FF0034A674050AEB603D2 /* DefaultSavedPostsStore.swift */; };
 		451EB2D5BE5FA787E85BD2E6 /* AppCoordinatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E853DD545709898DC51FBC3 /* AppCoordinatorView.swift */; };
 		49A7925688F300F11F35F67F /* GetPostsUseCaseProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B43A41DDC1D88A9982513B3 /* GetPostsUseCaseProtocol.swift */; };
 		513A6771B2BD465646BAD083 /* LoadState.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8FAF2AB66C043E90C3D146B /* LoadState.swift */; };
 		519BC9B9C8DEA68C5FD4057D /* Fixtures in Resources */ = {isa = PBXBuildFile; fileRef = 19FD8D1557B8D2F8D19A88CF /* Fixtures */; };
 		5FAD630994F1F3CAFED854FD /* PostsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65E8FCC5FFF251D4F43F5681 /* PostsView.swift */; };
+		89204011798BA88FAB3EBF38 /* SavedPost.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0120B7CD47FFF3833C65268 /* SavedPost.swift */; };
+		8E2643E385E56F7597AE18E7 /* ManageSavedPostsUseCaseProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC74C711D25601B361D1A51B /* ManageSavedPostsUseCaseProtocol.swift */; };
 		97179FF5C502016683FCC702 /* PostRepositoryProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = A49693888736F59873D5B2B3 /* PostRepositoryProtocol.swift */; };
 		9905CC2CDF40AB8DA45E54F7 /* PostDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C0B8E2DC36C9AD89A021ED6 /* PostDTO.swift */; };
 		9E7F8DA99D670A011472BB1E /* PostFlowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3E856710534281B3692AD5E /* PostFlowTests.swift */; };
@@ -26,12 +31,14 @@
 		ADA25AEAC8D721BF488AA91D /* GetPostDetailUseCaseProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 238DFF3DC3620C7C0F97B19D /* GetPostDetailUseCaseProtocol.swift */; };
 		B4A148673D0E9FE44D3B44CA /* PostDataSourceProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85E4881C4D2C425AC2C8EE0A /* PostDataSourceProtocol.swift */; };
 		B970FC52DED46B672A023C22 /* DefaultRemotePostDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 763D4F02F2EF4A086614835D /* DefaultRemotePostDataSource.swift */; };
+		BA5ED0D6CF2DF4203349F7C2 /* SavedPostsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2686A36880CE0E47154C0BD5 /* SavedPostsViewModel.swift */; };
 		C13063597E0D0C8072BBA9DE /* DefaultPostRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AD166D242E1733C31A24F94 /* DefaultPostRepository.swift */; };
 		C8653D119925C0C99983583E /* DefaultGetPostDetailUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2F2B0B0399CDEA99FB14C9C /* DefaultGetPostDetailUseCase.swift */; };
 		D0782E8515464B405CCF334F /* Post.swift in Sources */ = {isa = PBXBuildFile; fileRef = A81AE1B55450FA662C7007E4 /* Post.swift */; };
 		D2542F4408F7C6F09E3D2E6B /* RetryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4578974FB1454E2CB84ED999 /* RetryView.swift */; };
 		DC855A7E22B883667DEB332E /* AppCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09D1235932980BC7557823A9 /* AppCoordinator.swift */; };
 		E085ABA56C1656D2507D3B8D /* HTTPError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26D7FCBBEA57F1D657145EB1 /* HTTPError.swift */; };
+		E5159C73EE6B70BBCEE393AA /* DefaultManageSavedPostsUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = A25807DF058122F8D9578EF3 /* DefaultManageSavedPostsUseCase.swift */; };
 		E84422968AA4716415C41E68 /* PostDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BC743A60982BDED5647B2BC /* PostDetailView.swift */; };
 		E97DAD038A8C8409F4BE4758 /* DefaultHTTPClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 617F1897B7C08858CF85B489 /* DefaultHTTPClient.swift */; };
 		F3726658A82EDEF1EE875824 /* NavigationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63ABB74A1950E42154466A53 /* NavigationTests.swift */; };
@@ -58,7 +65,9 @@
 		0163F5C75DDECC03CF9E065E /* DefaultLocalPostDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DefaultLocalPostDataSource.swift; sourceTree = "<group>"; };
 		09D1235932980BC7557823A9 /* AppCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCoordinator.swift; sourceTree = "<group>"; };
 		19FD8D1557B8D2F8D19A88CF /* Fixtures */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Fixtures; path = CodeReviewTest/Resources/Fixtures; sourceTree = SOURCE_ROOT; };
+		1BAEAC986BFD758DC0282AE5 /* PostDetailContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostDetailContentView.swift; sourceTree = "<group>"; };
 		238DFF3DC3620C7C0F97B19D /* GetPostDetailUseCaseProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetPostDetailUseCaseProtocol.swift; sourceTree = "<group>"; };
+		2686A36880CE0E47154C0BD5 /* SavedPostsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedPostsViewModel.swift; sourceTree = "<group>"; };
 		26C4D53ED3F8F87697F2B866 /* PostsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostsViewModel.swift; sourceTree = "<group>"; };
 		26D7FCBBEA57F1D657145EB1 /* HTTPError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPError.swift; sourceTree = "<group>"; };
 		2C0B8E2DC36C9AD89A021ED6 /* PostDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostDTO.swift; sourceTree = "<group>"; };
@@ -73,15 +82,20 @@
 		67D8E0D5FFF45FA1D1CAB5EC /* HTTPClientProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPClientProtocol.swift; sourceTree = "<group>"; };
 		6B43A41DDC1D88A9982513B3 /* GetPostsUseCaseProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetPostsUseCaseProtocol.swift; sourceTree = "<group>"; };
 		763D4F02F2EF4A086614835D /* DefaultRemotePostDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DefaultRemotePostDataSource.swift; sourceTree = "<group>"; };
+		7C2D1F34E56FECFE65F014C5 /* SavedPostsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedPostsView.swift; sourceTree = "<group>"; };
 		85E4881C4D2C425AC2C8EE0A /* PostDataSourceProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostDataSourceProtocol.swift; sourceTree = "<group>"; };
 		9AD166D242E1733C31A24F94 /* DefaultPostRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DefaultPostRepository.swift; sourceTree = "<group>"; };
 		9BC743A60982BDED5647B2BC /* PostDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostDetailView.swift; sourceTree = "<group>"; };
+		A25807DF058122F8D9578EF3 /* DefaultManageSavedPostsUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DefaultManageSavedPostsUseCase.swift; sourceTree = "<group>"; };
 		A49693888736F59873D5B2B3 /* PostRepositoryProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostRepositoryProtocol.swift; sourceTree = "<group>"; };
 		A81AE1B55450FA662C7007E4 /* Post.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Post.swift; sourceTree = "<group>"; };
+		AC74C711D25601B361D1A51B /* ManageSavedPostsUseCaseProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManageSavedPostsUseCaseProtocol.swift; sourceTree = "<group>"; };
+		B0120B7CD47FFF3833C65268 /* SavedPost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedPost.swift; sourceTree = "<group>"; };
 		B3E856710534281B3692AD5E /* PostFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostFlowTests.swift; sourceTree = "<group>"; };
 		CA91604FC6DEDDBDF96D5B08 /* CodeReviewTestTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CodeReviewTestTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		CE1FE916B41A9BEF99DB12BA /* HTTPClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPClientTests.swift; sourceTree = "<group>"; };
 		D8FAF2AB66C043E90C3D146B /* LoadState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadState.swift; sourceTree = "<group>"; };
+		DF8FF0034A674050AEB603D2 /* DefaultSavedPostsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DefaultSavedPostsStore.swift; sourceTree = "<group>"; };
 		DFCFADB600C066548D676220 /* PostDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostDetailViewModel.swift; sourceTree = "<group>"; };
 		E8D68EFE899365D39B31034F /* CodeReviewTest.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CodeReviewTest.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F2F2B0B0399CDEA99FB14C9C /* DefaultGetPostDetailUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DefaultGetPostDetailUseCase.swift; sourceTree = "<group>"; };
@@ -149,8 +163,10 @@
 			children = (
 				F2F2B0B0399CDEA99FB14C9C /* DefaultGetPostDetailUseCase.swift */,
 				FD19FDA38C9CD2901A8AA725 /* DefaultGetPostsUseCase.swift */,
+				A25807DF058122F8D9578EF3 /* DefaultManageSavedPostsUseCase.swift */,
 				238DFF3DC3620C7C0F97B19D /* GetPostDetailUseCaseProtocol.swift */,
 				6B43A41DDC1D88A9982513B3 /* GetPostsUseCaseProtocol.swift */,
+				AC74C711D25601B361D1A51B /* ManageSavedPostsUseCaseProtocol.swift */,
 			);
 			path = UseCases;
 			sourceTree = "<group>";
@@ -171,6 +187,7 @@
 			children = (
 				D8FAF2AB66C043E90C3D146B /* LoadState.swift */,
 				4578974FB1454E2CB84ED999 /* RetryView.swift */,
+				B0120B7CD47FFF3833C65268 /* SavedPost.swift */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -188,6 +205,7 @@
 			children = (
 				0163F5C75DDECC03CF9E065E /* DefaultLocalPostDataSource.swift */,
 				763D4F02F2EF4A086614835D /* DefaultRemotePostDataSource.swift */,
+				DF8FF0034A674050AEB603D2 /* DefaultSavedPostsStore.swift */,
 				85E4881C4D2C425AC2C8EE0A /* PostDataSourceProtocol.swift */,
 			);
 			path = DataSources;
@@ -198,6 +216,7 @@
 			children = (
 				C844FA62D1B1F12F6F73188F /* PostDetail */,
 				21BE1A724F50CBE5CFD72773 /* Posts */,
+				BB2B76D57AD256FA40BD2A8D /* SavedPosts */,
 				6C6282B1DDDE0DA19661DDBE /* Shared */,
 			);
 			path = Presentation;
@@ -234,6 +253,15 @@
 			path = App;
 			sourceTree = "<group>";
 		};
+		BB2B76D57AD256FA40BD2A8D /* SavedPosts */ = {
+			isa = PBXGroup;
+			children = (
+				7C2D1F34E56FECFE65F014C5 /* SavedPostsView.swift */,
+				2686A36880CE0E47154C0BD5 /* SavedPostsViewModel.swift */,
+			);
+			path = SavedPosts;
+			sourceTree = "<group>";
+		};
 		BCF66612A5502D3EAFAF2CC7 = {
 			isa = PBXGroup;
 			children = (
@@ -248,6 +276,7 @@
 		C844FA62D1B1F12F6F73188F /* PostDetail */ = {
 			isa = PBXGroup;
 			children = (
+				1BAEAC986BFD758DC0282AE5 /* PostDetailContentView.swift */,
 				9BC743A60982BDED5647B2BC /* PostDetailView.swift */,
 				DFCFADB600C066548D676220 /* PostDetailViewModel.swift */,
 			);
@@ -402,22 +431,29 @@
 				2EF178D62459AE24B12BF514 /* DefaultGetPostsUseCase.swift in Sources */,
 				E97DAD038A8C8409F4BE4758 /* DefaultHTTPClient.swift in Sources */,
 				1C7C1879E7B4303C46BE5510 /* DefaultLocalPostDataSource.swift in Sources */,
+				E5159C73EE6B70BBCEE393AA /* DefaultManageSavedPostsUseCase.swift in Sources */,
 				C13063597E0D0C8072BBA9DE /* DefaultPostRepository.swift in Sources */,
 				B970FC52DED46B672A023C22 /* DefaultRemotePostDataSource.swift in Sources */,
+				33B8B99F738D611A495CFE19 /* DefaultSavedPostsStore.swift in Sources */,
 				ADA25AEAC8D721BF488AA91D /* GetPostDetailUseCaseProtocol.swift in Sources */,
 				49A7925688F300F11F35F67F /* GetPostsUseCaseProtocol.swift in Sources */,
 				30677717C5C159473D84217D /* HTTPClientProtocol.swift in Sources */,
 				E085ABA56C1656D2507D3B8D /* HTTPError.swift in Sources */,
 				513A6771B2BD465646BAD083 /* LoadState.swift in Sources */,
+				8E2643E385E56F7597AE18E7 /* ManageSavedPostsUseCaseProtocol.swift in Sources */,
 				D0782E8515464B405CCF334F /* Post.swift in Sources */,
 				9905CC2CDF40AB8DA45E54F7 /* PostDTO.swift in Sources */,
 				B4A148673D0E9FE44D3B44CA /* PostDataSourceProtocol.swift in Sources */,
+				2B33D501B10630A4BA27DF68 /* PostDetailContentView.swift in Sources */,
 				E84422968AA4716415C41E68 /* PostDetailView.swift in Sources */,
 				2A7CBE2CFE608C9EEA845398 /* PostDetailViewModel.swift in Sources */,
 				97179FF5C502016683FCC702 /* PostRepositoryProtocol.swift in Sources */,
 				5FAD630994F1F3CAFED854FD /* PostsView.swift in Sources */,
 				AA581AAE1D13CED0CD66BFF5 /* PostsViewModel.swift in Sources */,
 				D2542F4408F7C6F09E3D2E6B /* RetryView.swift in Sources */,
+				89204011798BA88FAB3EBF38 /* SavedPost.swift in Sources */,
+				2AED168A821601E12EA1F26D /* SavedPostsView.swift in Sources */,
+				BA5ED0D6CF2DF4203349F7C2 /* SavedPostsViewModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
