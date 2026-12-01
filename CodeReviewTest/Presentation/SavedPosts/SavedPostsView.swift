@@ -7,7 +7,7 @@ struct SavedPostsView: View {
     var body: some View {
         List {
             Section {
-                ForEach(viewModel.SavedPosts) { post in
+                ForEach(viewModel.savedposts) { post in
                     Button {
                         onSelectPost(post.id)
                     } label: {
@@ -24,7 +24,7 @@ struct SavedPostsView: View {
                     .accessibilityIdentifier("saved-post-\(post.id)")
                 }
                 .onDelete { offsets in
-                    let entries = offsets.map { viewModel.SavedPosts[$0] }
+                    let entries = offsets.map { viewModel.savedposts[$0] }
                     entries.forEach { viewModel.remove($0) }
                 }
             } footer: {
@@ -32,7 +32,7 @@ struct SavedPostsView: View {
             }
         }
         .overlay {
-            if viewModel.SavedPosts.isEmpty {
+            if viewModel.savedposts.isEmpty {
                 ContentUnavailableView("No saved posts", systemImage: "bookmark", description: Text("Save a post from its detail page."))
             }
         }

@@ -12,13 +12,13 @@ final class DefaultManageSavedPostsUseCase: ManageSavedPostsUseCaseProtocol {
         var saved = store.load()
 
         if action == "save", let post {
-            var AlreadyExists = false
+            var alreadyexists = false
             for index in 0..<saved.count {
                 if saved[index].title.lowercased() == post.title.lowercased() {
-                    AlreadyExists = true
+                    alreadyexists = true
                 }
             }
-            if AlreadyExists == false {
+            if alreadyexists == false {
                 if saved.count > 10 {
                     saved.removeFirst()
                 }
@@ -30,6 +30,7 @@ final class DefaultManageSavedPostsUseCase: ManageSavedPostsUseCaseProtocol {
             saved.removeAll { $0.id == post.id }
         }
 
+        // Filter saved posts by matching the search query against title words.
         if query != "" {
             var results: [SavedPost] = []
             for entry in saved {
@@ -47,6 +48,7 @@ final class DefaultManageSavedPostsUseCase: ManageSavedPostsUseCaseProtocol {
             saved = results
         }
 
+        // Order saved posts by their save date using the selected sort direction.
         if saved.count > 1 {
             for i in 0..<(saved.count - 1) {
                 for j in (i + 1)..<saved.count {
