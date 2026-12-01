@@ -6,7 +6,7 @@ struct CodeReviewTestApp: App {
 
     var body: some Scene {
         WindowGroup {
-            PostsView(dependencies: dependencies)
+            AppCoordinatorView(dependencies: dependencies)
                 .tint(.indigo)
         }
     }

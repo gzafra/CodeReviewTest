@@ -1,6 +1,6 @@
 # CodeReviewTest
 
-A small SwiftUI iOS template with a posts list, a detail screen, MVVM, and Clean Architecture. It uses Swift concurrency and dependency injection, with no third-party runtime dependencies.
+A small SwiftUI iOS template with a posts list, a detail screen, MVVM, Clean Architecture, and coordinator-based navigation. It uses Swift concurrency and dependency injection, with no third-party runtime dependencies.
 
 ## Run
 
@@ -28,7 +28,7 @@ The network source calls the public [JSONPlaceholder API](https://jsonplaceholde
 
 ```text
 CodeReviewTest/
-  App/            App entry point and dependency composition
+  App/            App entry point, dependency composition, and navigation coordinator
   Domain/         Post entity, repository contract, list/detail use cases
   Data/           DTO mapping, repository, local/remote data sources, HTTP client
   Presentation/   SwiftUI views, MainActor view models, loading/error states
@@ -39,11 +39,15 @@ CodeReviewTestUITests/   List → detail → back UI test
 
 The dependency flow is **View → ViewModel → UseCase → Repository contract**. The Data layer implements the repository and delegates to a selected data source. The Domain layer does not import SwiftUI or depend on networking/storage. The App layer wires concrete implementations together.
 
-Views pass a post ID to the detail screen, which loads through its own use case. View models expose idle, loading, loaded, and failed states. Cancellation is handled separately from user-facing errors. Dependencies are protocol-based so tests can substitute local or controlled implementations.
+`AppCoordinator` owns a typed `[AppRoute]` navigation path and handles navigation actions. `AppCoordinatorView` owns the coordinator for each window, binds its path to `NavigationStack`, and constructs the root and destination screens with their dependencies. Native back navigation updates the same path through the binding.
+
+`PostsView` reports selections through an `onSelectPost` callback. The coordinator translates a selected ID into a detail route; the list view does not know about the detail screen or the app's dependency container. The detail screen loads through its own use case. To add a destination, add an `AppRoute` case, a coordinator action, and a destination in `AppCoordinatorView`.
+
+View models expose idle, loading, loaded, and failed states. Cancellation is handled separately from user-facing errors. Dependencies are protocol-based so tests can substitute local or controlled implementations.
 
 ## Tests
 
-Use **⌘U** with the `CodeReviewTest` scheme. The suite checks bundled list/detail consistency, missing fixtures, DTO mapping, remote endpoint paths, invalid JSON, HTTP status handling, view-model retry/cancellation/empty states, and navigation. Tests do not depend on the live API.
+Use **⌘U** with the `CodeReviewTest` scheme. The suite checks bundled list/detail consistency, missing fixtures, DTO mapping, remote endpoint paths, invalid JSON, HTTP status handling, view-model retry/cancellation/empty states, and navigation. The UI test opens a detail, returns to the list, and opens a different post to verify routing after back navigation. Tests do not depend on the live API.
 
 From the command line, substitute an available simulator name:
 

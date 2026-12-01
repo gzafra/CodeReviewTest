@@ -19,5 +19,13 @@ final class NavigationTests: XCTestCase {
 
         app.navigationBars.buttons["Posts"].tap()
         XCTAssertTrue(firstRow.waitForExistence(timeout: 10))
+
+        // A second selection after popping must route to the new ID, with no stale detail.
+        app.buttons["post-row-2"].tap()
+        XCTAssertTrue(title.waitForExistence(timeout: 10))
+        XCTAssertEqual(title.label, "Switch data sources with a build flag")
+
+        app.navigationBars.buttons["Posts"].tap()
+        XCTAssertTrue(firstRow.waitForExistence(timeout: 10))
     }
 }

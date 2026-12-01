@@ -2,29 +2,26 @@ import SwiftUI
 
 struct PostsView: View {
     @StateObject private var viewModel: PostsViewModel
-    private let dependencies: AppDependencies
+    private let dataSourceName: String
+    private let onSelectPost: (Int) -> Void
 
-    init(dependencies: AppDependencies) {
-        self.dependencies = dependencies
-        _viewModel = StateObject(wrappedValue: PostsViewModel(getPosts: dependencies.getPosts))
+    init(getPosts: any GetPostsUseCase, dataSourceName: String, onSelectPost: @escaping (Int) -> Void) {
+        self.dataSourceName = dataSourceName
+        self.onSelectPost = onSelectPost
+        _viewModel = StateObject(wrappedValue: PostsViewModel(getPosts: getPosts))
     }
 
     var body: some View {
-        NavigationStack {
-            content
-                .navigationTitle("Posts")
-                .navigationDestination(for: Int.self) { postID in
-                    PostDetailView(postID: postID, getPostDetail: dependencies.getPostDetail)
+        content
+            .navigationTitle("Posts")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Text(dataSourceName)
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(.secondary)
                 }
-                .toolbar {
-                    ToolbarItem(placement: .topBarTrailing) {
-                        Text(dependencies.dataSourceName)
-                            .font(.caption.weight(.medium))
-                            .foregroundStyle(.secondary)
-                    }
-                }
-                .task { await viewModel.load() }
-        }
+            }
+            .task { await viewModel.load() }
     }
 
     @ViewBuilder
@@ -38,17 +35,28 @@ struct PostsView: View {
                 ContentUnavailableView("No posts yet", systemImage: "text.page", description: Text("New posts will appear here."))
             } else {
                 List(posts) { post in
-                    NavigationLink(value: post.id) {
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text(post.title)
-                                .font(.headline)
-                            Text(post.body)
-                                .font(.subheadline)
+                    Button {
+                        onSelectPost(post.id)
+                    } label: {
+                        HStack {
+                            VStack(alignment: .leading, spacing: 8) {
+                                Text(post.title)
+                                    .font(.headline)
+                                Text(post.body)
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                                    .lineLimit(2)
+                            }
+                            Spacer(minLength: 12)
+                            Image(systemName: "chevron.right")
+                                .font(.footnote.weight(.semibold))
                                 .foregroundStyle(.secondary)
-                                .lineLimit(2)
+                                .accessibilityHidden(true)
                         }
                         .padding(.vertical, 6)
+                        .contentShape(Rectangle())
                     }
+                    .buttonStyle(.plain)
                     .accessibilityIdentifier("post-row-\(post.id)")
                 }
                 .listStyle(.insetGrouped)
