@@ -17,7 +17,7 @@ struct PostDetailView: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     if case .loaded(let post) = viewModel.state {
                         Button {
-                            _ = savedPostsUseCase.execute(action: "save", post: post, query: "", newestFirst: true)
+                            _ = savedPostsUseCase.execute(action: "save", post: post, newestFirst: true)
                             showSavedConfirmation = true
                         } label: {
                             Label("Save post", systemImage: "bookmark")

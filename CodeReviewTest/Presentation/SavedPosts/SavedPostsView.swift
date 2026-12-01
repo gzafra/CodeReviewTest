@@ -37,7 +37,6 @@ struct SavedPostsView: View {
             }
         }
         .navigationTitle("Saved posts")
-        .searchable(text: $viewModel.searchText, prompt: "Search saved posts")
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
@@ -48,7 +47,6 @@ struct SavedPostsView: View {
             }
         }
         .onAppear { viewModel.load_saved_posts() }
-        .onChange(of: viewModel.searchText) { _, _ in viewModel.load_saved_posts() }
         .onChange(of: viewModel.newestFirst) { _, _ in viewModel.load_saved_posts() }
     }
 }

@@ -1,4 +1,4 @@
 @MainActor
 protocol ManageSavedPostsUseCaseProtocol {
-    func execute(action: String, post: Post?, query: String, newestFirst: Bool) -> [SavedPost]
+    func execute(action: String, post: Post?, newestFirst: Bool) -> [SavedPost]
 }

@@ -8,7 +8,7 @@ final class DefaultManageSavedPostsUseCase: ManageSavedPostsUseCaseProtocol {
         self.store = store
     }
 
-    func execute(action: String, post: Post?, query: String, newestFirst: Bool) -> [SavedPost] {
+    func execute(action: String, post: Post?, newestFirst: Bool) -> [SavedPost] {
         var saved = store.load()
 
         if action == "save", let post {
@@ -28,24 +28,6 @@ final class DefaultManageSavedPostsUseCase: ManageSavedPostsUseCaseProtocol {
 
         if action == "remove", let post {
             saved.removeAll { $0.id == post.id }
-        }
-
-        // Filter saved posts by matching the search query against title words.
-        if query != "" {
-            var results: [SavedPost] = []
-            for entry in saved {
-                let words = entry.title.components(separatedBy: " ")
-                var matchingWords = 0
-                for word in words {
-                    if word.contains(query) {
-                        matchingWords += 1
-                    }
-                }
-                if matchingWords > 0 {
-                    results.append(entry)
-                }
-            }
-            saved = results
         }
 
         // Order saved posts by their save date using the selected sort direction.
