@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "userId": 1,
+    "title": "A small app, clearly organized",
+    "body": "This sample keeps each responsibility easy to find. The presentation layer displays posts, the domain layer describes the app’s actions, and the data layer retrieves and maps the data.\n\nTap back to explore another post."
+  },
+  {
+    "id": 2,
+    "userId": 2,
+    "title": "Switch data sources with a build flag",
+    "body": "The default Debug configuration reads bundled JSON files, so the app works offline.\n\nSelect the CodeReviewTest-Network scheme to use the remote API. Both data sources implement the same contract, so the views and use cases stay the same."
+  },
+  {
+    "id": 3,
+    "userId": 1,
+    "title": "Load the detail independently",
+    "body": "Opening a post passes only its identifier to the detail screen. A dedicated use case asks the repository for that post.\n\nLocal mode reads the matching post-ID.json fixture. Network mode requests the posts/ID endpoint."
+  }
+]

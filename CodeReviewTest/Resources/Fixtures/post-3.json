@@ -1,0 +1,6 @@
+{
+  "id": 3,
+  "userId": 1,
+  "title": "Load the detail independently",
+  "body": "Opening a post passes only its identifier to the detail screen. A dedicated use case asks the repository for that post.\n\nLocal mode reads the matching post-ID.json fixture. Network mode requests the posts/ID endpoint."
+}

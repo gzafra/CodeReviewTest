@@ -1,0 +1,6 @@
+{
+  "id": 2,
+  "userId": 2,
+  "title": "Switch data sources with a build flag",
+  "body": "The default Debug configuration reads bundled JSON files, so the app works offline.\n\nSelect the CodeReviewTest-Network scheme to use the remote API. Both data sources implement the same contract, so the views and use cases stay the same."
+}

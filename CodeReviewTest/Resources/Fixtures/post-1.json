@@ -1,0 +1,6 @@
+{
+  "id": 1,
+  "userId": 1,
+  "title": "A small app, clearly organized",
+  "body": "This sample keeps each responsibility easy to find. The presentation layer displays posts, the domain layer describes the app’s actions, and the data layer retrieves and maps the data.\n\nTap back to explore another post."
+}
