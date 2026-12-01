@@ -2,14 +2,14 @@ import SwiftUI
 
 struct SavedPostsView: View {
     @StateObject private var viewModel = SavedPostsViewModel()
-    let onSelectPost: (Int) -> Void
+    let onSelectPost: (SavedPost) -> Void
 
     var body: some View {
         List {
             Section {
                 ForEach(viewModel.savedposts) { post in
                     Button {
-                        onSelectPost(post.id)
+                        onSelectPost(post)
                     } label: {
                         VStack(alignment: .leading, spacing: 8) {
                             Text(post.title)

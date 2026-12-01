@@ -18,7 +18,11 @@ struct AppCoordinatorView: View {
                 case .postDetail(let id):
                     PostDetailView(postID: id, getPostDetail: dependencies.getPostDetail)
                 case .savedPosts:
-                    SavedPostsView(onSelectPost: { coordinator.showPost(id: $0) })
+                    SavedPostsView(onSelectPost: { coordinator.showSavedPost($0) })
+                case .savedPostDetail(let post):
+                    PostDetailContentView(post: post)
+                        .navigationTitle("Saved post")
+                        .navigationBarTitleDisplayMode(.inline)
                 }
             }
         }
