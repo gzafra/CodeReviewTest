@@ -39,6 +39,8 @@ CodeReviewTestUITests/   List → detail → back UI test
 
 The dependency flow is **View → ViewModel → UseCase → Repository contract**. The Data layer implements the repository and delegates to a selected data source. The Domain layer does not import SwiftUI or depend on networking/storage. The App layer wires concrete implementations together.
 
+App-defined protocols end in `Protocol`, and their implementations start with `Default`: for example, `DefaultGetPostDetailUseCase: GetPostDetailUseCaseProtocol`, `DefaultPostRepository: PostRepositoryProtocol`, and `DefaultHTTPClient: HTTPClientProtocol`. `DefaultLocalPostDataSource` and `DefaultRemotePostDataSource` both implement `PostDataSourceProtocol`. Protocols and production implementations live in separate files named after their types. Test doubles also use the `Default` prefix.
+
 `AppCoordinator` owns a typed `[AppRoute]` navigation path and handles navigation actions. `AppCoordinatorView` owns the coordinator for each window, binds its path to `NavigationStack`, and constructs the root and destination screens with their dependencies. Native back navigation updates the same path through the binding.
 
 `PostsView` reports selections through an `onSelectPost` callback. The coordinator translates a selected ID into a detail route; the list view does not know about the detail screen or the app's dependency container. The detail screen loads through its own use case. To add a destination, add an `AppRoute` case, a coordinator action, and a destination in `AppCoordinatorView`.

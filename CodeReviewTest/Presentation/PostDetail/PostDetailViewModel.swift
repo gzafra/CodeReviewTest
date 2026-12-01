@@ -5,9 +5,9 @@ import Foundation
 final class PostDetailViewModel: ObservableObject {
     @Published private(set) var state: LoadState<Post> = .idle
     private let postID: Int
-    private let getPostDetail: any GetPostDetailUseCase
+    private let getPostDetail: any GetPostDetailUseCaseProtocol
 
-    init(postID: Int, getPostDetail: any GetPostDetailUseCase) {
+    init(postID: Int, getPostDetail: any GetPostDetailUseCaseProtocol) {
         self.postID = postID
         self.getPostDetail = getPostDetail
     }

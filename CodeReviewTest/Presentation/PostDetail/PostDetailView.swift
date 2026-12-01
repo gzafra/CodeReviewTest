@@ -3,7 +3,7 @@ import SwiftUI
 struct PostDetailView: View {
     @StateObject private var viewModel: PostDetailViewModel
 
-    init(postID: Int, getPostDetail: any GetPostDetailUseCase) {
+    init(postID: Int, getPostDetail: any GetPostDetailUseCaseProtocol) {
         _viewModel = StateObject(wrappedValue: PostDetailViewModel(postID: postID, getPostDetail: getPostDetail))
     }
 

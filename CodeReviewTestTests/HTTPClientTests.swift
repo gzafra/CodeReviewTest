@@ -3,10 +3,10 @@ import Testing
 @testable import CodeReviewTest
 
 struct HTTPClientTests {
-    private func makeClient() -> URLSessionHTTPClient {
+    private func makeClient() -> DefaultHTTPClient {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.protocolClasses = [StubURLProtocol.self]
-        return URLSessionHTTPClient(
+        return DefaultHTTPClient(
             baseURL: URL(string: "https://example.test")!,
             session: URLSession(configuration: configuration)
         )

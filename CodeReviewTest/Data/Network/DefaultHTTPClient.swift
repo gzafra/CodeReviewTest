@@ -1,10 +1,6 @@
 import Foundation
 
-protocol HTTPClient: Sendable {
-    func get(path: String) async throws -> Data
-}
-
-struct URLSessionHTTPClient: HTTPClient {
+struct DefaultHTTPClient: HTTPClientProtocol {
     let baseURL: URL
     let session: URLSession
 
@@ -28,19 +24,5 @@ struct URLSessionHTTPClient: HTTPClient {
             throw HTTPError.statusCode(response.statusCode)
         }
         return data
-    }
-}
-
-enum HTTPError: LocalizedError {
-    case invalidResponse
-    case statusCode(Int)
-
-    var errorDescription: String? {
-        switch self {
-        case .invalidResponse:
-            "The server returned an invalid response."
-        case .statusCode(let code):
-            "The request failed (HTTP \(code)). Please try again."
-        }
     }
 }

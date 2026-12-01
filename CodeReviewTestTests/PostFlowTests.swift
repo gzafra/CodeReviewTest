@@ -4,7 +4,7 @@ import Testing
 
 struct PostFlowTests {
     @Test func bundledListAndEveryDetailAgree() async throws {
-        let repository = DefaultPostRepository(dataSource: LocalPostDataSource())
+        let repository = DefaultPostRepository(dataSource: DefaultLocalPostDataSource())
         let posts = try await DefaultGetPostsUseCase(repository: repository).execute()
         #expect(posts.count == 3)
         #expect(Set(posts.map(\.id)).count == posts.count)
@@ -17,13 +17,13 @@ struct PostFlowTests {
 
     @Test func missingLocalDetailThrows() async {
         await #expect(throws: LocalDataError.self) {
-            try await LocalPostDataSource().fetchPost(id: 999)
+            try await DefaultLocalPostDataSource().fetchPost(id: 999)
         }
     }
 
     @Test func remoteListAndDetailUseCorrectPathsAndMapFields() async throws {
-        let client = StubHTTPClient()
-        let repository = DefaultPostRepository(dataSource: RemotePostDataSource(client: client))
+        let client = DefaultStubHTTPClient()
+        let repository = DefaultPostRepository(dataSource: DefaultRemotePostDataSource(client: client))
         let posts = try await DefaultGetPostsUseCase(repository: repository).execute()
         let detail = try await DefaultGetPostDetailUseCase(repository: repository).execute(id: 42)
         #expect(posts == [samplePost])
@@ -32,14 +32,14 @@ struct PostFlowTests {
     }
 
     @Test func malformedRemoteJSONThrows() async {
-        let dataSource = RemotePostDataSource(client: InvalidJSONClient())
+        let dataSource = DefaultRemotePostDataSource(client: DefaultInvalidJSONClient())
         await #expect(throws: DecodingError.self) {
             try await dataSource.fetchPosts()
         }
     }
 
     @Test @MainActor func listRecoversAfterFailure() async {
-        let viewModel = PostsViewModel(getPosts: FlakyPostsUseCase())
+        let viewModel = PostsViewModel(getPosts: DefaultFlakyPostsUseCase())
         await viewModel.load()
         guard case .failed(let message) = viewModel.state else {
             Issue.record("Expected an error state")
@@ -55,7 +55,7 @@ struct PostFlowTests {
     }
 
     @Test @MainActor func emptyListIsAValidLoadedState() async {
-        let viewModel = PostsViewModel(getPosts: EmptyPostsUseCase())
+        let viewModel = PostsViewModel(getPosts: DefaultEmptyPostsUseCase())
         await viewModel.load()
         guard case .loaded(let posts) = viewModel.state else {
             Issue.record("Expected loaded state for empty results")
@@ -65,7 +65,7 @@ struct PostFlowTests {
     }
 
     @Test @MainActor func cancellationDoesNotDisplayAnError() async {
-        let viewModel = PostsViewModel(getPosts: CancelledPostsUseCase())
+        let viewModel = PostsViewModel(getPosts: DefaultCancelledPostsUseCase())
         await viewModel.load()
         guard case .idle = viewModel.state else {
             Issue.record("Expected cancellation to restore idle state")
@@ -74,8 +74,8 @@ struct PostFlowTests {
     }
 
     @Test @MainActor func detailLoadsUsingRequestedID() async {
-        let client = StubHTTPClient()
-        let repository = DefaultPostRepository(dataSource: RemotePostDataSource(client: client))
+        let client = DefaultStubHTTPClient()
+        let repository = DefaultPostRepository(dataSource: DefaultRemotePostDataSource(client: client))
         let viewModel = PostDetailViewModel(postID: 42, getPostDetail: DefaultGetPostDetailUseCase(repository: repository))
         await viewModel.load()
         guard case .loaded(let post) = viewModel.state else {
@@ -87,7 +87,7 @@ struct PostFlowTests {
     }
 
     @Test @MainActor func missingDetailProducesErrorState() async {
-        let repository = DefaultPostRepository(dataSource: LocalPostDataSource())
+        let repository = DefaultPostRepository(dataSource: DefaultLocalPostDataSource())
         let viewModel = PostDetailViewModel(postID: 999, getPostDetail: DefaultGetPostDetailUseCase(repository: repository))
         await viewModel.load()
         guard case .failed(let message) = viewModel.state else {
@@ -101,7 +101,7 @@ struct PostFlowTests {
 private let samplePost = Post(id: 42, authorID: 7, title: "A sample title", body: "A sample body")
 private let sampleJSON = #"{"id":42,"userId":7,"title":"A sample title","body":"A sample body"}"#
 
-private actor StubHTTPClient: HTTPClient {
+private actor DefaultStubHTTPClient: HTTPClientProtocol {
     private(set) var paths: [String] = []
 
     func get(path: String) async throws -> Data {
@@ -110,13 +110,13 @@ private actor StubHTTPClient: HTTPClient {
     }
 }
 
-private struct InvalidJSONClient: HTTPClient {
+private struct DefaultInvalidJSONClient: HTTPClientProtocol {
     func get(path: String) async throws -> Data {
         Data("not JSON".utf8)
     }
 }
 
-private actor FlakyPostsUseCase: GetPostsUseCase {
+private actor DefaultFlakyPostsUseCase: GetPostsUseCaseProtocol {
     private var attempts = 0
 
     func execute() async throws -> [Post] {
@@ -126,10 +126,10 @@ private actor FlakyPostsUseCase: GetPostsUseCase {
     }
 }
 
-private struct EmptyPostsUseCase: GetPostsUseCase {
+private struct DefaultEmptyPostsUseCase: GetPostsUseCaseProtocol {
     func execute() async throws -> [Post] { [] }
 }
 
-private struct CancelledPostsUseCase: GetPostsUseCase {
+private struct DefaultCancelledPostsUseCase: GetPostsUseCaseProtocol {
     func execute() async throws -> [Post] { throw CancellationError() }
 }

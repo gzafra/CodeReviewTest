@@ -2,21 +2,21 @@ import Foundation
 
 /// The composition root is the only place that selects a data source.
 struct AppDependencies {
-    let getPosts: any GetPostsUseCase
-    let getPostDetail: any GetPostDetailUseCase
+    let getPosts: any GetPostsUseCaseProtocol
+    let getPostDetail: any GetPostDetailUseCaseProtocol
     let dataSourceName: String
 
     static func make() -> AppDependencies {
-        let dataSource: any PostDataSource
+        let dataSource: any PostDataSourceProtocol
         let dataSourceName: String
 
         #if DEBUG && USE_MOCK_DATA
-        dataSource = LocalPostDataSource()
+        dataSource = DefaultLocalPostDataSource()
         dataSourceName = "Local JSON"
         #else
         // A fixed HTTPS endpoint; no credentials or API keys are required.
-        let client = URLSessionHTTPClient(baseURL: URL(string: "https://jsonplaceholder.typicode.com")!)
-        dataSource = RemotePostDataSource(client: client)
+        let client = DefaultHTTPClient(baseURL: URL(string: "https://jsonplaceholder.typicode.com")!)
+        dataSource = DefaultRemotePostDataSource(client: client)
         dataSourceName = "Network"
         #endif
 

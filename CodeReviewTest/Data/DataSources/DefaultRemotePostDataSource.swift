@@ -1,7 +1,7 @@
 import Foundation
 
-struct RemotePostDataSource: PostDataSource {
-    let client: any HTTPClient
+struct DefaultRemotePostDataSource: PostDataSourceProtocol {
+    let client: any HTTPClientProtocol
 
     func fetchPosts() async throws -> [PostDTO] {
         let data = try await client.get(path: "posts")

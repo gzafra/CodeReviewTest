@@ -4,9 +4,9 @@ import Foundation
 @MainActor
 final class PostsViewModel: ObservableObject {
     @Published private(set) var state: LoadState<[Post]> = .idle
-    private let getPosts: any GetPostsUseCase
+    private let getPosts: any GetPostsUseCaseProtocol
 
-    init(getPosts: any GetPostsUseCase) {
+    init(getPosts: any GetPostsUseCaseProtocol) {
         self.getPosts = getPosts
     }
 

@@ -5,7 +5,7 @@ struct PostsView: View {
     private let dataSourceName: String
     private let onSelectPost: (Int) -> Void
 
-    init(getPosts: any GetPostsUseCase, dataSourceName: String, onSelectPost: @escaping (Int) -> Void) {
+    init(getPosts: any GetPostsUseCaseProtocol, dataSourceName: String, onSelectPost: @escaping (Int) -> Void) {
         self.dataSourceName = dataSourceName
         self.onSelectPost = onSelectPost
         _viewModel = StateObject(wrappedValue: PostsViewModel(getPosts: getPosts))

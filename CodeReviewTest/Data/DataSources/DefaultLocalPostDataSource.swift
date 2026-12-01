@@ -1,6 +1,6 @@
 import Foundation
 
-struct LocalPostDataSource: PostDataSource {
+struct DefaultLocalPostDataSource: PostDataSourceProtocol {
     let bundle: Bundle
 
     init(bundle: Bundle = .main) {

@@ -1,5 +1,5 @@
-struct DefaultPostRepository: PostRepository {
-    let dataSource: any PostDataSource
+struct DefaultPostRepository: PostRepositoryProtocol {
+    let dataSource: any PostDataSourceProtocol
 
     func posts() async throws -> [Post] {
         try await dataSource.fetchPosts().map { $0.toDomain() }
