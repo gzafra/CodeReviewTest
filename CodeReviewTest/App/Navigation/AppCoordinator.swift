@@ -2,6 +2,7 @@ import Combine
 
 enum AppRoute: Hashable {
     case postDetail(id: Int)
+    case savedPosts
 }
 
 /// Owns navigation state for a single window. SwiftUI updates the path on back navigation.
@@ -11,5 +12,9 @@ final class AppCoordinator: ObservableObject {
 
     func showPost(id: Int) {
         path.append(.postDetail(id: id))
+    }
+
+    func showSavedPosts() {
+        path.append(.savedPosts)
     }
 }

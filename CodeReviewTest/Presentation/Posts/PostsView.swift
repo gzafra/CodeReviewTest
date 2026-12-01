@@ -4,10 +4,12 @@ struct PostsView: View {
     @StateObject private var viewModel: PostsViewModel
     private let dataSourceName: String
     private let onSelectPost: (Int) -> Void
+    private let onShowSavedPosts: () -> Void
 
-    init(getPosts: any GetPostsUseCaseProtocol, dataSourceName: String, onSelectPost: @escaping (Int) -> Void) {
+    init(getPosts: any GetPostsUseCaseProtocol, dataSourceName: String, onSelectPost: @escaping (Int) -> Void, onShowSavedPosts: @escaping () -> Void) {
         self.dataSourceName = dataSourceName
         self.onSelectPost = onSelectPost
+        self.onShowSavedPosts = onShowSavedPosts
         _viewModel = StateObject(wrappedValue: PostsViewModel(getPosts: getPosts))
     }
 
@@ -15,6 +17,12 @@ struct PostsView: View {
         content
             .navigationTitle("Posts")
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button(action: onShowSavedPosts) {
+                        Label("Saved", systemImage: "bookmark")
+                    }
+                    .accessibilityIdentifier("show-saved-posts")
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Text(dataSourceName)
                         .font(.caption.weight(.medium))
